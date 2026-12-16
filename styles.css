@@ -91,3 +91,22 @@ h2 { font-size: 27px; letter-spacing: -.045em; margin: 0; }
   .contact-strip h2 { font-size: 22px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *:before, *:after { scroll-behavior: auto !important; transition: none !important; } }
+
+/* Coming Soon website card */
+.link-card.coming-soon {
+  cursor: default;
+  opacity: 0.85;
+  text-decoration: none;
+}
+
+.link-card.coming-soon .link-status {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #657b38;
+  background: rgba(166, 190, 105, 0.15);
+  border: 1px solid rgba(166, 190, 105, 0.3);
+  border-radius: 20px;
+  padding: 5px 9px;
+  white-space: nowrap;
+}
