@@ -2,12 +2,65 @@
 (function () {
   const config = window.HEXUS_CONFIG || {};
   const host = document.getElementById("link-groups");
-  const placeholder = /REPLACE-WITH|^https:\/\/$/i;
+
+  const icons = {
+    document: [
+      "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z",
+      "M14 2v6h6",
+      "M8 13h8",
+      "M8 17h8"
+    ],
+    email: [
+      "M3 5h18v14H3z",
+      "m3 6 9 7 9-7"
+    ],
+    whatsapp: [
+      "M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5Z",
+      "M8.5 9c.5 2.3 2.2 4 4.5 4.5",
+      "m13 13.5 1.5-1 2 1"
+    ],
+    instagram: [
+      "M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Z",
+      "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z",
+      "M17.5 6.5h.01"
+    ],
+    website: [
+      "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z",
+      "M2 12h20",
+      "M12 2a15 15 0 0 1 0 20",
+      "M12 2a15 15 0 0 0 0 20"
+    ]
+  };
+
+  function createIcon(type) {
+    const svg = document.createElementNS(
+      "http://www.w3.org/2000/svg", "svg"
+    );
+
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", "23");
+    svg.setAttribute("height", "23");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "1.7");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+
+    (icons[type] || icons.website).forEach(pathData => {
+      const path = document.createElementNS(
+        "http://www.w3.org/2000/svg", "path"
+      );
+      path.setAttribute("d", pathData);
+      svg.appendChild(path);
+    });
+
+    return svg;
+  }
 
   function usable(url) {
     return typeof url === "string" &&
       url.trim() !== "" &&
-      !placeholder.test(url) &&
       !url.includes("REPLACE-WITH") &&
       /^(https:\/\/|mailto:|tel:|\.\/)/i.test(url);
   }
@@ -20,7 +73,7 @@
 
     (config.groups || []).forEach(group => {
       const links = (group.links || []).filter(link =>
-        usable(link.url)
+        link.status === "coming-soon" || usable(link.url)
       );
 
       if (!links.length) return;
@@ -33,19 +86,29 @@
       links.forEach(link => {
         visibleCount++;
 
-        const a = document.createElement("a");
-        a.className = "link-card";
-        a.href = link.url;
-        a.setAttribute("aria-label", link.title || "Open link");
+        const comingSoon = link.status === "coming-soon";
 
-        if (/^https:\/\//i.test(link.url)) {
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
+        const card = document.createElement(
+          comingSoon ? "div" : "a"
+        );
+
+        card.className = "link-card";
+
+        if (comingSoon) {
+          card.classList.add("coming-soon");
+          card.setAttribute("aria-disabled", "true");
+        } else {
+          card.href = link.url;
+
+          if (/^https:\/\//i.test(link.url)) {
+            card.target = "_blank";
+            card.rel = "noopener noreferrer";
+          }
         }
 
         const icon = document.createElement("span");
         icon.className = "link-icon";
-        icon.textContent = link.icon || "↗";
+        icon.appendChild(createIcon(link.icon));
 
         const copy = document.createElement("span");
         copy.className = "link-copy";
@@ -60,12 +123,21 @@
 
         copy.append(title, desc);
 
-        const arrow = document.createElement("span");
-        arrow.className = "arrow";
-        arrow.textContent = "↗";
+        card.append(icon, copy);
 
-        a.append(icon, copy, arrow);
-        host.appendChild(a);
+        if (comingSoon) {
+          const badge = document.createElement("span");
+          badge.className = "link-status";
+          badge.textContent = "Coming Soon";
+          card.appendChild(badge);
+        } else {
+          const arrow = document.createElement("span");
+          arrow.className = "arrow";
+          arrow.textContent = "↗";
+          card.appendChild(arrow);
+        }
+
+        host.appendChild(card);
       });
     });
 
