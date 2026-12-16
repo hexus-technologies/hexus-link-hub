@@ -22,15 +22,12 @@ a { color: inherit; }
   min-height: 88px; display: flex; align-items: center; justify-content: space-between;
   border-bottom: 1px solid var(--line); gap: 20px;
 }
-.wordmark { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
-.mark {
-  display: grid; place-items: center; width: 37px; height: 37px; border-radius: 11px;
-  background: var(--blue); color: white; font: 800 21px "Manrope", sans-serif;
-  position: relative; overflow: hidden;
+.wordmark {
+  display: inline-flex; align-items: center; text-decoration: none;
+  background: var(--blue); padding: 8px 13px; border-radius: 10px;
+  width: clamp(190px, 28vw, 260px);
 }
-.mark:after { content: ""; position: absolute; width: 19px; height: 4px; background: var(--lime); right: -4px; bottom: 7px; transform: rotate(-45deg); }
-.brand-name { font: 800 12px "Manrope", sans-serif; letter-spacing: .12em; color: var(--blue); }
-.brand-name b { display: block; font-size: 9px; letter-spacing: .22em; margin-top: 3px; color: var(--graphite); }
+.brand-logo { display: block; width: 100%; height: auto; object-fit: contain; }
 .top-note, .kicker, .section-index {
   font-size: 9px; letter-spacing: .18em; font-weight: 700; color: var(--muted);
 }
@@ -83,7 +80,7 @@ h2 { font-size: 27px; letter-spacing: -.045em; margin: 0; }
 .empty-note { grid-column: 1/-1; color: var(--muted); font-size: 13px; padding: 20px; background: white; border: 1px dashed var(--line); border-radius: 14px; }
 @media (max-width: 620px) {
   .shell { width: min(100% - 32px, 520px); }
-  .topbar { min-height: 72px; }
+  .topbar { min-height: 72px; }\n  .wordmark { width: min(220px, 68vw); padding: 7px 11px; }
   .top-note { display: none; }
   .hero { padding: 65px 0 48px; }
   .intro { font-size: 14px; }
